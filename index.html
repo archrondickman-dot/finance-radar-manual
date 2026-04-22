@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>财经雷达 · 使用说明</title>
+  <style>
+    :root {
+      --bg:       #ffffff;
+      --surface:  #f5f5f7;
+      --border:   #e5e5ea;
+      --accent:   #0071e3;
+      --accent2:  #34aadc;
+      --text:     #1d1d1f;
+      --sub:      #86868b;
+      --red:      #d93025;
+      --green:    #1e8e3e;
+      --yellow:   #f29900;
+      --code-bg:  #1c1c1e;
+      --code-fg:  #f2f2f7;
+      --radius:   14px;
+      --max-w:    720px;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, "SF Pro Text", "PingFang SC", "Helvetica Neue", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+      font-size: 16px;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* ── 顶部 Hero ── */
+    .hero {
+      background: linear-gradient(145deg, #0a0a0f 0%, #0d2137 60%, #0a3d5c 100%);
+      color: #fff;
+      text-align: center;
+      padding: 64px 24px 56px;
+    }
+    .hero-icon { font-size: 56px; margin-bottom: 16px; }
+    .hero h1 { font-size: 38px; font-weight: 700; letter-spacing: -0.5px; }
+    .hero .sub { font-size: 15px; color: rgba(255,255,255,0.55); margin-top: 4px; letter-spacing: 1px; }
+    .hero .desc {
+      margin-top: 16px;
+      font-size: 17px;
+      color: rgba(255,255,255,0.80);
+      max-width: 480px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .hero .meta {
+      margin-top: 20px;
+      font-size: 13px;
+      color: rgba(255,255,255,0.40);
+    }
+
+    /* ── 目录 ── */
+    .toc-wrap {
+      max-width: var(--max-w);
+      margin: 32px auto;
+      padding: 0 20px;
+    }
+    .toc {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 24px 28px;
+    }
+    .toc h2 { font-size: 13px; text-transform: uppercase; letter-spacing: 1px; color: var(--sub); margin-bottom: 14px; }
+    .toc ol { padding-left: 18px; }
+    .toc li { padding: 3px 0; font-size: 15px; }
+    .toc a { color: var(--text); font-weight: 500; }
+    .toc a:hover { color: var(--accent); text-decoration: none; }
+
+    /* ── 主体 ── */
+    main {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 20px 64px;
+    }
+
+    /* ── 章节 ── */
+    .chapter {
+      margin-top: 48px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+    .chapter-num {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    h2.chapter-title {
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+      margin-bottom: 16px;
+    }
+    h3.section-title {
+      font-size: 18px;
+      font-weight: 600;
+      margin-top: 32px;
+      margin-bottom: 10px;
+    }
+    p { margin-bottom: 14px; color: var(--text); }
+
+    /* ── 列表 ── */
+    ul.feature-list, ol.step-list {
+      padding-left: 0;
+      list-style: none;
+      margin-bottom: 16px;
+    }
+    ul.feature-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 7px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 15px;
+    }
+    ul.feature-list li:last-child { border-bottom: none; }
+    ul.feature-list li::before { content: "✦"; color: var(--accent); flex-shrink: 0; margin-top: 2px; }
+
+    ol.step-list { counter-reset: step; }
+    ol.step-list li {
+      counter-increment: step;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 15px;
+    }
+    ol.step-list li:last-child { border-bottom: none; }
+    ol.step-list li::before {
+      content: counter(step);
+      width: 24px;
+      height: 24px;
+      min-width: 24px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+    }
+
+    /* ── 代码块 ── */
+    pre {
+      background: var(--code-bg);
+      color: var(--code-fg);
+      border-radius: 10px;
+      padding: 16px 20px;
+      font-family: "SF Mono", "Menlo", "Consolas", monospace;
+      font-size: 13.5px;
+      line-height: 1.6;
+      overflow-x: auto;
+      margin: 12px 0 18px;
+    }
+    code {
+      font-family: "SF Mono", "Menlo", "Consolas", monospace;
+      font-size: 13px;
+      background: var(--surface);
+      padding: 2px 6px;
+      border-radius: 5px;
+      color: var(--red);
+    }
+    pre code { background: none; padding: 0; color: inherit; font-size: inherit; }
+
+    /* ── 提示框 ── */
+    .callout {
+      border-radius: 10px;
+      padding: 14px 18px;
+      margin: 16px 0;
+      font-size: 14.5px;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+    .callout-icon { font-size: 18px; flex-shrink: 0; margin-top: 1px; }
+    .callout.tip  { background: #e8f4fd; border-left: 3px solid var(--accent2); }
+    .callout.warn { background: #fff8e6; border-left: 3px solid var(--yellow); }
+    .callout.info { background: #f0faf3; border-left: 3px solid var(--green); }
+
+    /* ── 表格 ── */
+    .table-wrap { overflow-x: auto; margin: 16px 0 24px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14.5px;
+    }
+    th {
+      background: var(--surface);
+      text-align: left;
+      padding: 10px 14px;
+      font-weight: 600;
+      border-bottom: 2px solid var(--border);
+      white-space: nowrap;
+    }
+    td {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: var(--surface); }
+
+    /* ── 步骤卡片 ── */
+    .step-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      margin: 16px 0;
+    }
+    .step-card h4 {
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    /* ── Footer ── */
+    footer {
+      text-align: center;
+      padding: 32px 20px;
+      font-size: 13px;
+      color: var(--sub);
+      border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 480px) {
+      .hero h1 { font-size: 28px; }
+      h2.chapter-title { font-size: 22px; }
+      pre { font-size: 12px; padding: 12px 14px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Hero -->
+<div class="hero">
+  <div class="hero-icon">📊</div>
+  <h1>财经雷达</h1>
+  <div class="sub">Finance Radar</div>
+  <div class="desc">自动抓取财经新闻 · 情绪分析 · 微信推送</div>
+  <div class="meta">使用说明文档 &nbsp;v1.0 &nbsp;|&nbsp; 2026年2月</div>
+</div>
+
+<!-- 目录 -->
+<div class="toc-wrap">
+  <div class="toc">
+    <h2>目录</h2>
+    <ol>
+      <li><a href="#ch1">第一章 &nbsp;这是什么</a></li>
+      <li><a href="#ch2">第二章 &nbsp;安装与配置</a></li>
+      <li><a href="#ch3">第三章 &nbsp;推送时段说明</a></li>
+      <li><a href="#ch4">第四章 &nbsp;自定义配置</a></li>
+      <li><a href="#ch5">第五章 &nbsp;常见问题</a></li>
+      <li><a href="#appendix">附录 &nbsp;文件说明</a></li>
+    </ol>
+  </div>
+</div>
+
+<main>
+
+  <!-- 第一章 -->
+  <section class="chapter" id="ch1">
+    <div class="chapter-num">Chapter 01</div>
+    <h2 class="chapter-title">这是什么</h2>
+
+    <p>财经雷达是一个运行在你自己电脑上的自动化工具，每隔 30 分钟从财联社、新浪财经等来源抓取最新的财经新闻，通过关键词评分筛选出重要内容，结合 AI 情绪分析，最终将结果推送到你的微信。</p>
+
+    <h3 class="section-title">主要功能</h3>
+    <ul class="feature-list">
+      <li>自动抓取财联社电报、新浪财经的最新新闻（每次只看最近 30 分钟内的内容）</li>
+      <li>关键词评分筛选，过滤广告和低价值内容</li>
+      <li>BERT 中文金融情绪模型分析每条新闻的情绪倾向（看多 / 中性 / 看空）</li>
+      <li>聚合市场情绪指数（−100 到 +100），并展示近期趋势</li>
+      <li>实时拉取上证指数、沪深300、创业板指、中证500 行情</li>
+      <li>所有内容格式化后推送到微信</li>
+    </ul>
+
+    <h3 class="section-title">推送样例</h3>
+    <p>每次推送包含以下内容：</p>
+    <ul class="feature-list">
+      <li>市场情绪指数及走势（含进度条可视化）</li>
+      <li>重点新闻列表（含来源、时间、情绪标签、摘要）</li>
+      <li>四大指数实时行情快照（涨跌幅 + 成交额）</li>
+    </ul>
+  </section>
+
+  <!-- 第二章 -->
+  <section class="chapter" id="ch2">
+    <div class="chapter-num">Chapter 02</div>
+    <h2 class="chapter-title">安装与配置</h2>
+
+    <h3 class="section-title">第一步：注册 Server酱，获取推送 Key</h3>
+
+    <div class="step-card">
+      <ol class="step-list">
+        <li>用微信扫码打开网址：<a href="https://sct.ftqq.com" target="_blank">https://sct.ftqq.com</a></li>
+        <li>点击【登录】，用微信扫码完成登录</li>
+        <li>登录后在首页找到【SendKey】，复制以 <code>SCT</code> 开头的字符串</li>
+        <li>用文本编辑器（推荐 VS Code 或记事本）打开项目目录下的 <code>config.py</code></li>
+        <li>找到以下这行，将引号内的内容替换为你自己的 Key：</li>
+      </ol>
+    </div>
+
+    <pre><code>SERVERCHAN_KEY = "SCT你的Key填在这里"</code></pre>
+
+    <div class="callout tip">
+      <span class="callout-icon">💡</span>
+      <span>Server酱免费版每天可推送 5 次，对于每 30 分钟运行一次的频率足够使用。</span>
+    </div>
+
+    <h3 class="section-title">第二步：配置任务计划程序</h3>
+
+    <p>任务计划程序负责每 30 分钟自动唤醒程序运行，设置一次后无需再操作。</p>
+
+    <div class="step-card">
+      <ol class="step-list">
+        <li>按 <code>Win + R</code>，输入 <code>taskschd.msc</code>，按回车打开任务计划程序</li>
+        <li>点击右侧【创建基本任务】</li>
+        <li>名称填写：<strong>财经雷达</strong>，点击下一步</li>
+        <li>触发器选择【每天】，开始时间设为 <code>00:00</code>，点击下一步</li>
+        <li>操作选择【启动程序】，点击下一步</li>
+        <li>
+          程序或脚本填写：
+          <pre><code>main.exe</code></pre>
+        </li>
+        <li>
+          起始于（重要！）填写程序所在目录，例如：
+          <pre><code>C:\Users\你的用户名\Desktop\finance-radar</code></pre>
+        </li>
+        <li>完成创建后，右键刚创建的任务 → 属性 → 触发器选项卡 → 编辑</li>
+        <li>勾选【重复任务】，间隔设为 <strong>30 分钟</strong>，持续时间选择【无限期】，点击确定</li>
+      </ol>
+    </div>
+
+    <div class="callout warn">
+      <span class="callout-icon">⚠️</span>
+      <span>「起始于」字段必须填写，否则程序找不到 <code>config.py</code> 会报错。</span>
+    </div>
+
+    <h3 class="section-title">第三步：验证推送</h3>
+    <p>任务创建完成后，右键任务 → 运行，稍等片刻检查微信是否收到推送消息。</p>
+  </section>
+
+  <!-- 第三章 -->
+  <section class="chapter" id="ch3">
+    <div class="chapter-num">Chapter 03</div>
+    <h2 class="chapter-title">推送时段说明</h2>
+
+    <p>程序每 30 分钟运行一次（交易日 09:00 额外运行一次）。新闻推送全天进行，但量价数据的记录仅限 A 股交易时段：</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>时段</th>
+            <th>时间</th>
+            <th>是否推送</th>
+            <th>是否记录量价</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>盘前</td><td>09:00–09:29</td><td>✅</td><td>❌ 留空</td></tr>
+          <tr><td>上午盘</td><td>09:30–11:30</td><td>✅</td><td>✅ 回填</td></tr>
+          <tr><td>午休</td><td>11:30–13:00</td><td>✅</td><td>❌</td></tr>
+          <tr><td>下午盘</td><td>13:00–15:00</td><td>✅</td><td>✅ 回填</td></tr>
+          <tr><td>收盘后</td><td>15:01–15:05</td><td>❌</td><td>✅ 最后回填</td></tr>
+          <tr><td>夜间 / 周末</td><td>其他</td><td>✅</td><td>❌</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <ul class="feature-list">
+      <li>新闻推送全天都会进行，非交易时段的国际财经新闻同样会被捕捉</li>
+      <li>量价数据（指数涨跌幅、成交额）仅在 A 股交易时段记录，避免无效数据</li>
+      <li>程序自动识别节假日（内置 2026 年完整节假日表），节假日正常推送新闻，但不记录量价</li>
+    </ul>
+  </section>
+
+  <!-- 第四章 -->
+  <section class="chapter" id="ch4">
+    <div class="chapter-num">Chapter 04</div>
+    <h2 class="chapter-title">自定义配置</h2>
+
+    <p>所有配置都在 <code>config.py</code> 文件里，用任意文本编辑器打开修改。</p>
+
+    <h3 class="section-title">常用配置项</h3>
+
+    <p><strong>调整推送关键词和分值</strong></p>
+    <p>找到 <code>KEYWORDS</code> 字典，格式为 <code>关键词: 分值</code>，分值越高越容易被选中推送：</p>
+    <pre><code>"降准": 10,   # 分值10，非常重要
+"AI":   6,    # 分值6，一般重要
+"分红": 4,    # 分值4，较低优先级</code></pre>
+
+    <p><strong>调整筛选阈值</strong></p>
+    <pre><code>MIN_SCORE = 12    # 低于12分的新闻不推送
+TOP_N     = 15    # 每次最多推送15条</code></pre>
+
+    <p><strong>添加负面关键词（过滤垃圾内容）</strong></p>
+    <pre><code>"广告": -20,   # 包含"广告"的内容直接过滤</code></pre>
+  </section>
+
+  <!-- 第五章 -->
+  <section class="chapter" id="ch5">
+    <div class="chapter-num">Chapter 05</div>
+    <h2 class="chapter-title">常见问题</h2>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>问题</th><th>解决方案</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>微信没有收到推送</td>
+            <td>检查 <code>config.py</code> 里 <code>SERVERCHAN_KEY</code> 是否正确，Server酱网站确认是否绑定了微信</td>
+          </tr>
+          <tr>
+            <td>提示：非交易时段，跳过</td>
+            <td>正常现象，程序在非交易时段不推送新闻，等到交易日 09:00 后自动恢复</td>
+          </tr>
+          <tr>
+            <td>抓取到 0 条新闻</td>
+            <td>检查网络是否正常，若使用代理请将财联社 / 新浪域名设为直连</td>
+          </tr>
+          <tr>
+            <td>程序报错后不再运行</td>
+            <td>任务计划程序会在下次触发时自动重启，无需手动干预</td>
+          </tr>
+          <tr>
+            <td>情绪全部显示中性</td>
+            <td>BERT 模型加载失败自动降级到词典引擎，重启后若模型正常加载会恢复</td>
+          </tr>
+          <tr>
+            <td>想修改推送关键词</td>
+            <td>打开 <code>config.py</code>，在 <code>KEYWORDS</code> 字典里增删关键词和对应分值即可</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="section-title">如何停止运行</h3>
+    <p>打开任务计划程序（<code>taskschd.msc</code>），找到【财经雷达】任务，右键 → 禁用即可。重新启用同理。</p>
+
+    <h3 class="section-title">如何查看运行日志</h3>
+    <p>程序目录下的 <code>radar.log</code> 文件记录了每次运行的详细日志，可用记事本打开查看。如果遇到问题，将这个文件的内容提供给技术支持可以帮助快速定位问题。</p>
+  </section>
+
+  <!-- 附录 -->
+  <section class="chapter" id="appendix">
+    <div class="chapter-num">Appendix</div>
+    <h2 class="chapter-title">文件说明</h2>
+
+    <p>程序目录下各文件的用途：</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>文件名</th><th>说明</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>main.exe</code></td><td>主程序，双击或由任务计划程序调用</td></tr>
+          <tr><td><code>config.py</code></td><td>配置文件，所有设置都在这里修改</td></tr>
+          <tr><td><code>seen_news.db</code></td><td>自动生成，去重数据库（保留 7 天记录）</td></tr>
+          <tr><td><code>sentiment.db</code></td><td>自动生成，情绪历史和量价训练数据</td></tr>
+          <tr><td><code>news_output.md</code></td><td>自动生成，每次推送内容的本地备份</td></tr>
+          <tr><td><code>radar.log</code></td><td>自动生成，运行日志</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  如有问题请联系开发者 &nbsp;·&nbsp; 财经雷达 v1.0 &nbsp;·&nbsp; 2026
+</footer>
+
+</body>
+</html>
